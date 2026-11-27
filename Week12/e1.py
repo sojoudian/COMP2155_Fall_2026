@@ -1,23 +1,17 @@
-# e1: str and bytes. telnetlib sends and gets bytes, not str.
-s1 = "abc"
+# e1: connect to R1 with telnet and run a command.
+import telnetlib
+import time
 
-# encoding str to bytes
-b1 = s1.encode("utf-8")
-print(type(b1))  # => <class 'bytes'>
+tn = telnetlib.Telnet("10.0.0.254")  # the R1 address from your table
 
-print(b1[0])  # => 97
-print(b1[1])  # => 98
+tn.read_until(b"Username: ")
+tn.write(b"admin\n")
+tn.read_until(b"Password: ")
+tn.write(b"cisco123\n")
 
-print(b1)  # => b'abc'
+tn.write(b"terminal length 0\n")
+tn.write(b"show ip interface brief\n")
+tn.write(b"exit\n")
+time.sleep(1)
 
-s2 = "ハッキング"  # non-ascii string
-
-# encoding to bytes
-b2 = s2.encode()
-print(b2)  # => b'\xe3\x83\x8f\xe3\x83\x83\xe3\x82\xad\xe3\x83\xb3\xe3\x82\xb0'
-
-print(b2[0])  # => 227
-
-# decoding back to str
-s3 = b2.decode()
-print(s3, s3 == s2)  # => ハッキング True
+print(tn.read_all().decode())

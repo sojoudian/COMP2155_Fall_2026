@@ -86,21 +86,17 @@ The files use the example addresses 10.0.0.254 (R1), 10.0.0.253 (R2) and 10.0.0.
 
 | File | What it does |
 |---|---|
-| `e1.py` | `str` and `bytes`: `encode()` and `decode()`. telnetlib sends and gets bytes. It does not connect to a router. |
-| `e2.py` | Connects to R1, runs `show ip int brief`, `enable` and `show run`. |
-| `e3.py` | Adds the static route `192.168.100.0/24` to `Null0` on R1, R2 and R3, and shows the routing table of each router. |
-| `e4.py` | The same as `e3.py`, but it asks for the password (`getpass`). Type `cisco123`. |
-| `e5.py` | A `Device` class. It gives R1 the interface `Loopback0` (1.1.1.1) and starts OSPF. |
-| `e6.py` | The `Device` class for R1, R2 and R3 (1.1.1.1, 2.2.2.2 and 3.3.3.3). The three routers become OSPF neighbors. |
-| `e7.py` | The `Device` class sends the commands of a list (`send_from_list`). |
+| `e1.py` | Connects to R1 and runs `show ip interface brief`. |
+| `e2.py` | Adds the static route `192.168.100.0/24` to `Null0` on R1, R2 and R3. |
+| `e3.py` | A `Device` class. It gives each router a loopback (1.1.1.1, 2.2.2.2, 3.3.3.3) and starts OSPF. |
 
 Run a file from this folder, for example:
 
 ```
-python e2.py
+python e1.py
 ```
 
-After `e6.py`, wait 40 seconds. Then connect to R1 and type:
+After `e3.py`, wait 40 seconds. Then connect to R1 and type:
 
 ```
 show ip ospf neighbor
