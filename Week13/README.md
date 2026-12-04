@@ -82,9 +82,9 @@ R3 is an IOL router: use `ssh admin@` and the R3 address, with no options.
 python -m pip install standard-telnetlib
 ```
 
-`e4.py` uses the example addresses 10.0.0.254 (R1), 10.0.0.253 (R2) and 10.0.0.252 (R3). Change them to the addresses of your table before you run it.
+`telnet_threads.py` uses the example addresses 10.0.0.254 (R1), 10.0.0.253 (R2) and 10.0.0.252 (R3). Change them to the addresses of your table before you run it.
 
-`e4.py` connects to R1, R2 and R3 with telnet and runs a command on each router, in three ways:
+`telnet_threads.py` connects to R1, R2 and R3 with telnet and runs a command on each router, in three ways:
 
 1. No threads: one router after the other (`show ip interface brief`).
 2. A group of threads: one thread for each router, with the address as an argument (`show ip interface brief`). Then it shows the two times. With threads, the time is shorter.
@@ -93,7 +93,7 @@ python -m pip install standard-telnetlib
 Run it from this folder:
 
 ```
-python e4.py
+python telnet_threads.py
 ```
 
 The threads print at the same time, so the order of the routers can change. Each thread prints the output of its router in one block, after the line `===== ADDRESS =====`.
@@ -150,7 +150,7 @@ On Windows, it also removes the network adapter, the network profiles and the Wi
 ## Problems
 
 - **`ModuleNotFoundError: No module named 'telnetlib'`.** Your Python is 3.13 or later. Run `python -m pip install standard-telnetlib`.
-- **`e4.py` shows `Exception in thread`, `TimeoutError` or `ConnectionRefusedError`.** An address in the file is not the address of a router, or the router does not run. Change the address to the address of your table.
+- **`telnet_threads.py` shows `Exception in thread`, `TimeoutError` or `ConnectionRefusedError`.** An address in the file is not the address of a router, or the router does not run. Change the address to the address of your table.
 - **The script waits and shows nothing.** The address in the file is not the address of your router. Change it to the address of your table.
 - **`Password:` again after `enable`.** The enable password is `cisco`, not `cisco123`.
 - **Port 22910, 22920, 22930, 23910, 23920 or 23930 is in use.** Another lab on your computer uses the port. Stop that lab with `tessera lab down` and its `.yaml` file. Then do Step 1 again.
