@@ -1,6 +1,3 @@
-# e4: the important code of Week 13. The same job runs on the three
-# routers at the same time: first with a group of threads, then with a
-# thread pool.
 import telnetlib
 import time
 from concurrent.futures import ThreadPoolExecutor
