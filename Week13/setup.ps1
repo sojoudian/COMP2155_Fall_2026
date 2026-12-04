@@ -362,7 +362,7 @@ ntp server pool.ntp.org
 end
 '@
     [IO.File]::WriteAllText((Join-Path $labDir 'week13.yaml'), ($yaml -replace "`r", '') + "`n", $utf8)
-    # "lan: isolate" keeps the OSPF of e3.py in the lab:
+    # "lan: isolate" keeps the OSPF of the routers in the lab:
     # no OSPF packet goes to the LAN or comes from the LAN.
     [IO.File]::AppendAllText((Join-Path $labDir 'week13.yaml'), "lan:`n  isolate: true`n", $utf8)
     # "lan: internet" gives the routers a default route and name servers

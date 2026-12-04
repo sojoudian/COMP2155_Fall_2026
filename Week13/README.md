@@ -74,7 +74,7 @@ ssh -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa 
 
 R3 is an IOL router: use `ssh admin@` and the R3 address, with no options.
 
-## Step 4: Run the Python files
+## Step 4: Run the Python file
 
 `telnetlib` is in Python 3.12 and older. Python 3.13 and later do not have it. On Python 3.13 and later, install it first:
 
@@ -82,32 +82,21 @@ R3 is an IOL router: use `ssh admin@` and the R3 address, with no options.
 python -m pip install standard-telnetlib
 ```
 
-The files use the example addresses 10.0.0.254 (R1), 10.0.0.253 (R2) and 10.0.0.252 (R3). Change them to the addresses of your table before you run a file.
+`e4.py` uses the example addresses 10.0.0.254 (R1), 10.0.0.253 (R2) and 10.0.0.252 (R3). Change them to the addresses of your table before you run it.
 
-| File | What it does |
-|---|---|
-| `e1.py` | Starts one thread for each router, and gives the router address to the thread as an argument. Each thread runs `show ip interface brief`. |
-| `e2.py` | Adds the static route `192.168.100.0/24` to `Null0` on R1, R2 and R3: first one router after the other, then with a group of threads. At the end, it shows the two times. |
-| `e3.py` | A thread pool (`ThreadPoolExecutor`) runs the `Device` class of Week 12 on the three routers. It gives each router a loopback (1.1.1.1, 2.2.2.2, 3.3.3.3) and starts OSPF. |
+`e4.py` connects to R1, R2 and R3 with telnet and runs a command on each router, in three ways:
 
-Run a file from this folder, for example:
+1. No threads: one router after the other (`show ip interface brief`).
+2. A group of threads: one thread for each router, with the address as an argument (`show ip interface brief`). Then it shows the two times. With threads, the time is shorter.
+3. A thread pool (`ThreadPoolExecutor`): the pool starts the threads (`show clock`).
 
-```
-python e1.py
-```
-
-After `e3.py`, wait 60 seconds. Then connect to R1 and type:
+Run it from this folder:
 
 ```
-show ip ospf neighbor
-show ip route ospf
+python e4.py
 ```
 
-R1 shows R2 and R3 as neighbors, and the routes to 2.2.2.2 and 3.3.3.3.
-
-The threads print at the same time, so the lines of the three routers can be mixed. Each thread prints the output of its router in one block, after the line `===== ADDRESS =====`.
-
-The OSPF packets of the routers stay in the lab. They do not go to your LAN (`lan: isolate` in `week13.yaml`). Thus the routers of the other students on your LAN are not your neighbors.
+The threads print at the same time, so the order of the routers can change. Each thread prints the output of its router in one block, after the line `===== ADDRESS =====`.
 
 ### A router in PNETLab
 
@@ -161,7 +150,7 @@ On Windows, it also removes the network adapter, the network profiles and the Wi
 ## Problems
 
 - **`ModuleNotFoundError: No module named 'telnetlib'`.** Your Python is 3.13 or later. Run `python -m pip install standard-telnetlib`.
-- **`e1.py` or `e2.py` shows `Exception in thread` and `TimeoutError` or `ConnectionRefusedError`.** The address in the file is not the address of a router, or the router does not run. The other threads continue. Change the address to the address of your table.
+- **`e4.py` shows `Exception in thread`, `TimeoutError` or `ConnectionRefusedError`.** An address in the file is not the address of a router, or the router does not run. Change the address to the address of your table.
 - **The script waits and shows nothing.** The address in the file is not the address of your router. Change it to the address of your table.
 - **`Password:` again after `enable`.** The enable password is `cisco`, not `cisco123`.
 - **Port 22910, 22920, 22930, 23910, 23920 or 23930 is in use.** Another lab on your computer uses the port. Stop that lab with `tessera lab down` and its `.yaml` file. Then do Step 1 again.

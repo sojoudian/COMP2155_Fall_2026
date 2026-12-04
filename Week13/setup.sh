@@ -315,7 +315,7 @@ links:
   - [R2:FastEthernet0/0, SW1]
   - [R3:Ethernet0/0, SW1]
 EOF
-	# "lan: isolate" keeps the OSPF of e3.py in the lab:
+	# "lan: isolate" keeps the OSPF of the routers in the lab:
 	# no OSPF packet goes to the LAN or comes from the LAN.
 	printf 'lan:\n  isolate: true\n' >>"$LAB_DIR/week13.yaml"
 	# "lan: internet" gives the routers a default route and name servers
